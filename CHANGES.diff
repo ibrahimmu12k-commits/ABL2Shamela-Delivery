@@ -1,0 +1,16 @@
+--- a/shamela_ext/bootstrap.py
++++ b/shamela_ext/bootstrap.py
+@@ -146,0 +147,2 @@
++            from shamela_ext.abl_bridge.ui import start_index
++            QTimer.singleShot(2400, lambda: start_index(self))
+--- a/shamela_ext/ui_add_books.py
++++ b/shamela_ext/ui_add_books.py
+@@ -619,0 +620,2 @@
++        from shamela_ext.abl_bridge.ui import Library
++        self.tabs.addTab(Library(self), "كتب أهل البيت")
+--- a/shamela_ext/ui_added_books_tab.py
++++ b/shamela_ext/ui_added_books_tab.py
+@@ -70 +70,2 @@
+-            "WHERE book_id >= ? OR meta_data LIKE ? "
++            "WHERE (book_id >= ? OR meta_data LIKE ?) "
++            "AND COALESCE(meta_data,'') NOT LIKE '%\"abl2s\":%' "

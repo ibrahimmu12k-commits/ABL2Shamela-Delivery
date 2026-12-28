@@ -1,0 +1,15 @@
+*.db
+*.db-wal
+*.db-shm
+*.zstd
+*.abx
+*.pdf
+*.zip
+*.log
+upgrade-backups/
+database*/
+reports/
+__pycache__/
+*.pyc
+catalogue.json
+book_versions.jsonl
